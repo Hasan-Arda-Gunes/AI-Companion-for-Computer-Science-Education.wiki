@@ -24,3 +24,21 @@ Date: 05/02/2026
 ---
 ## Meeting 2
 Date: 19/02/2026
+
+### 🗣️ Discussions
+* **Question Bank Strategy:** Discussed the source of problems. Agreed that a hybrid approach is necessary: the system must support both AI-generated questions and manual uploads by teachers.
+* **Teacher Interface:** Identified the need for a dedicated user interface for instructors to manage the question bank (e.g., adding new questions).
+* **User Authentication & Persistence:** Discussed the requirement for user login/authentication. Confirmed that the system must store a history of completed questions so students can track their progress.
+* **Feature Benchmarking:** Noted that **AlgoCademy** contains features similar to the project's goals. Agreed to analyze and incorporate the successful design elements from their platform.
+
+
+### ✅ Action Items
+
+| Status | Task Description | Related Issue |
+| :---: | :--- | :--- |
+| [ ] | Design system architecture for hybrid question bank (AI + Manual). | [5](https://github.com/Hasan-Arda-Gunes/AI-Companion-for-Computer-Science-Education/issues/5)|
+| [ ] | Draft UI wireframes for the Teacher/Admin portal. | [6](https://github.com/Hasan-Arda-Gunes/AI-Companion-for-Computer-Science-Education/issues/6)|
+| [ ] | Implement user authentication and database schema for student progress. | [7](https://github.com/Hasan-Arda-Gunes/AI-Companion-for-Computer-Science-Education/issues/7) |
+| [ ] | Analyze AlgoCademy features and document specific elements to adopt. | [8](https://github.com/Hasan-Arda-Gunes/AI-Companion-for-Computer-Science-Education/issues/8) |
+
+---
