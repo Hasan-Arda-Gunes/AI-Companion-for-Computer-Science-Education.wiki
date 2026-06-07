@@ -20,30 +20,38 @@ sequenceDiagram
 UC2: Submit Code for Evolution
 ```mermaid
 sequenceDiagram
-    autonumber
-    actor Student
-    participant FE as Frontend 
-    participant BE as Backend 
-    participant DB as Database 
-    participant SB as Sandbox
-    participant AI as LLM
+    participant Student as 👤 Student<br/>(Frontend)
+    participant FastAPI as 🚀 FastAPI<br/>Backend
+    participant Auth as 🔐 Auth<br/>Service
+    participant Endpoint as 📝 Submissions<br/>Endpoint
+    participant CodeExec as ⚙️ Code<br/>Executor
+    participant AIService as 🤖 AI<br/>Service
+    participant LLM as 🔷 LLM<br/>Provider
+    participant Database as 🗄️ Database
 
-    Student->>FE: Click "Run Evolution"
-    FE->>BE: POST /api/evolve (code, problem_id)
-    BE->>SB: Execute Code (Isolation)
-    SB-->>BE: Test Results (Pass/Fail, Runtime)
+    Student->>FastAPI: 1. POST /submissions<br/>(code + token)
+    FastAPI->>Auth: 2. Validate JWT Token
+    Auth-->>FastAPI: ✅ Token Valid
     
-    alt Code is Functionally Correct
-        BE->>AI: Analyze Complexity (Code + Results)
-        AI-->>BE: Big-O Analysis & Optimization Target
-        BE->>DB: Save Submission (Stage: Optimized)
-        BE-->>FE: Return Success + Optimization Goals
-    else Code Fails Tests
-        BE->>DB: Save Submission (Stage: Functional)
-        BE-->>FE: Return Error & Test Failures
-    end
+    FastAPI->>Endpoint: 3. Process Submission
+    Endpoint->>Database: 4. Save Submission<br/>(pending)
+    Database-->>Endpoint: ✅ Saved
     
-    FE->>Student: Update UI (Evolution Stepper)
+    Endpoint->>CodeExec: 5. Execute Code<br/>(test cases)
+    CodeExec-->>Endpoint: 6. Execution Results
+    
+    Endpoint->>AIService: 7. Generate Feedback<br/>(code + results)
+    AIService->>LLM: 8. Query LLM<br/>(code analysis prompt)
+    LLM-->>AIService: 9. AI Feedback
+    AIService-->>Endpoint: 10. Formatted Feedback
+    
+    Endpoint->>Database: 11. Update Submission<br/>(results + feedback)
+    Database-->>Endpoint: ✅ Updated
+    
+    Endpoint-->>FastAPI: 12. Response Ready
+    FastAPI-->>Student: 13. JSON Response<br/>(feedback + score)
+    
+    Student->>Student: 14. Display Feedback<br/>& AI Tips
 ```
 
 UC3: Request Socratic Hint
@@ -82,6 +90,8 @@ sequenceDiagram
     BE-->>FE: JSON (Aggregated skill metrics)
     FE->>Student: Render Skill Tree & Radar Chart
 ```
+
+
 ## 👨‍🏫 Instructor Use Cases
 UC5: Manage Question Bank
 ```mermaid
